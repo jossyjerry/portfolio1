@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josiah Jeremiah Oche | Frontend Developer & Digital Marketer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #7f8c8d;
+            --light-gray: #f5f7fa;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 150px;
+            background: linear-gradient(135deg, var(--light) 0%, #d6dbdf 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-item i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            margin-bottom: 40px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+        }
+        
+        .highlight-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        /* Experience Section */
+        .experience {
+            background: var(--light-gray);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--secondary);
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .timeline-content:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            transform: rotate(45deg);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content:before {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content:before {
+            left: -10px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            left: calc(45% + 1px);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: calc(55% - 1px);
+        }
+        
+        .job-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            background: var(--light);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .skill-tag {
+            background: var(--light-gray);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .dev-tag {
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .marketing-tag {
+            border-left: 4px solid var(--accent);
+        }
+        
+        .tools-tag {
+            border-left: 4px solid #2ecc71;
+        }
+        
+        /* Projects Section */
+        .projects {
+            background: var(--light-gray);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-img {
+            height: 200px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-content h3 {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            color: #bdc3c7;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .timeline:before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 70px;
+            }
+            
+            .timeline-dot {
+                left: 21px !important;
+            }
+            
+            .timeline-content:before {
+                left: -10px !important;
+                right: auto !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                background: var(--primary);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                box-shadow: var(--shadow);
+            }
+            
+            nav.active ul {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .highlight-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">J<span>O</span></div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Josiah Jeremiah Oche</h1>
+            <div class="hero-subtitle">Frontend Developer & Digital Marketer</div>
+            <p>Combining technical expertise in building responsive web applications with strategic skills in managing paid social media campaigns across multiple platforms.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Abuja, Nigeria</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>09030851771</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>jossyjerry@gmail.com</span>
+                </div>
+            </div>
+            <a href="#contact" class="btn" style="margin-top: 30px;">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>Professional Summary</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>A versatile Computer Engineering graduate from Oduduwa University specializing in Frontend Development and Digital Marketing. Combines technical expertise in building responsive web applications with strategic skills in managing paid social media campaigns across multiple platforms.</p>
+                    <p>Proven experience in both corporate and freelance environments, delivering measurable results through data-driven strategies.</p>
+                    
+                    <div class="highlight-stats">
+                        <div class="stat">
+                            <div class="stat-number">40%</div>
+                            <div>Average Engagement Increase</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">21+</div>
+                            <div>Websites Developed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5M+</div>
+                            <div>Monthly Ad Budget Managed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">25%</div>
+                            <div>Avg. Conversion Rate Improvement</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Education</h3>
+                    <div style="background: white; padding: 25px; border-radius: 5px; box-shadow: var(--shadow);">
+                        <h4>Bachelor of Engineering (B.Eng.) in Computer Engineering</h4>
+                        <p><strong>Oduduwa University</strong>, Ipetumodu, Osun State, Nigeria</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Core Competencies</h3>
+                    <ul style="background: white; padding: 25px; border-radius: 5px; box-shadow: var(--shadow);">
+                        <li><i class="fas fa-check" style="color: #2ecc71; margin-right: 10px;"></i> Responsive Web Development</li>
+                        <li><i class="fas fa-check" style="color: #2ecc71; margin-right: 10px;"></i> Social Media Campaign Management</li>
+                        <li><i class="fas fa-check" style="color: #2ecc71; margin-right: 10px;"></i> Performance Analytics & Optimization</li>
+                        <li><i class="fas fa-check" style="color: #2ecc71; margin-right: 10px;"></i> UI/UX Principles Implementation</li>
+                        <li><i class="fas fa-check" style="color: #2ecc71; margin-right: 10px;"></i> A/B Testing & Conversion Rate Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2>Work Experience</h2>
+            <div class="timeline">
+                <div class="timeline-dot"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2020 – 2026</div>
+                        <div class="job-title">Freelance Frontend Developer & Digital Marketer</div>
+                        <div class="company">Self-Employed</div>
+                        <ul>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Developed and deployed 21+ responsive, mobile-first websites for SMEs</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Managed social media ad campaigns for clients in various industries</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Improved client engagement by average of 40% through targeted strategies</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Reduced client CPA by 15% through continuous campaign optimization</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-dot"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2023 – 2025</div>
+                        <div class="job-title">Volunteer - Digital Coordinator</div>
+                        <div class="company">Peace Maker Global Foundation</div>
+                        <ul>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Managed the foundation's online presence across all social media platforms</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Created digital content for awareness campaigns reaching 50,000+ impressions</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Developed and maintained the organization's responsive website</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Trained 10+ staff members on digital tools and social media best practices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-dot"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2022 – 2023</div>
+                        <div class="job-title">Digital Marketing Specialist</div>
+                        <div class="company">Paxful</div>
+                        <ul>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Managed paid advertising campaigns on social media platforms with monthly budgets exceeding 5M</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Optimized conversion funnels and landing pages, improving conversion rate by 25%</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Analyzed campaign performance using Google Analytics and Meta Business Suite</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Collaborated with development team on UX improvements that reduced bounce rate by 15%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-dot"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="date">2021 – 2022</div>
+                        <div class="job-title">Media Manager & IT Support</div>
+                        <div class="company">New Horizon</div>
+                        <ul>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Managed social media campaigns across multiple platforms (Facebook, Instagram, TikTok)</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Provided technical support for digital infrastructure and IT systems</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Developed and implemented digital marketing strategies that increased brand visibility by 40%</li>
+                            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: var(--secondary); margin-right: 10px;"></i> Created engaging content for brand awareness and audience growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical & Marketing Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Frontend Development</h3>
+                    <div class="skill-list">
+                        <div class="skill-tag dev-tag">HTML5</div>
+                        <div class="skill-tag dev-tag">CSS3</div>
+                        <div class="skill-tag dev-tag">JavaScript</div>
+                        <div class="skill-tag dev-tag">React.js</div>
+                        <div class="skill-tag dev-tag">Responsive Web Design</div>
+                        <div class="skill-tag dev-tag">Git/GitHub</div>
+                        <div class="skill-tag dev-tag">UI/UX Principles</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Digital Marketing</h3>
+                    <div class="skill-list">
+                        <div class="skill-tag marketing-tag">Social Media Advertising</div>
+                        <div class="skill-tag marketing-tag">Meta Ads</div>
+                        <div class="skill-tag marketing-tag">TikTok Ads</div>
+                        <div class="skill-tag marketing-tag">Instagram Ads</div>
+                        <div class="skill-tag marketing-tag">Campaign Strategy</div>
+                        <div class="skill-tag marketing-tag">A/B Testing</div>
+                        <div class="skill-tag marketing-tag">Audience Targeting</div>
+                        <div class="skill-tag marketing-tag">Google Analytics</div>
+                        <div class="skill-tag marketing-tag">Performance Optimization</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-list">
+                        <div class="skill-tag tools-tag">VS Code</div>
+                        <div class="skill-tag tools-tag">Figma</div>
+                        <div class="skill-tag tools-tag">Meta Business Suite</div>
+                        <div class="skill-tag tools-tag">Google Ads</div>
+                        <div class="skill-tag tools-tag">Canva</div>
+                        <div class="skill-tag tools-tag">Chrome DevTools</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>E-commerce Dashboard</h3>
+                        <p>Built with React.js, integrated Facebook Pixel for conversion tracking. Implemented real-time analytics and inventory management features.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Campaign Analytics Platform</h3>
+                        <p>Developed interactive data visualization for multi-platform campaigns. Provided insights for optimizing ad spend across Facebook, Instagram, and TikTok.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>NGO Website Redesign</h3>
+                        <p>Redesigned Peace Maker Global Foundation website, improving engagement by 60%. Implemented donation system and volunteer registration portal.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-window-restore"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Responsive Landing Page</h3>
+                        <p>Created high-converting landing page with 25% conversion rate improvement. Implemented A/B testing for optimizing call-to-action placements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Josiah Jeremiah Oche</h3>
+                    <p>Frontend Developer & Digital Marketer with a proven track record of delivering measurable results through data-driven strategies.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Abuja, Nigeria</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 09030851771</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> jossyjerry@gmail.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#about">About</a></p>
+                    <p><a href="#experience">Experience</a></p>
+                    <p><a href="#skills">Skills</a></p>
+                    <p><a href="#projects">Projects</a></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Josiah Jeremiah Oche. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(44, 62, 80, 0.95)';
+            } else {
+                header.style.backgroundColor = 'var(--primary)';
+            }
+        });
+    </script>
+</body>
+</html>
